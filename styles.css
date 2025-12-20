@@ -37,6 +37,7 @@ button {
     border: none;
     cursor: pointer;
     opacity: 0.4;
+    transition: opacity 120ms ease, transform 120ms ease, box-shadow 160ms ease;
 }
 
 .green {
@@ -45,6 +46,25 @@ button {
 
 .yellow {
     background: #c9b458;
+}
+
+/* Visual state when a button is toggled on */
+button.active {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.green.active {
+    box-shadow: 0 6px 18px rgba(58,166,85,0.18), inset 0 0 0 2px rgba(255,255,255,0.02);
+}
+
+.yellow.active {
+    box-shadow: 0 6px 18px rgba(201,180,88,0.18), inset 0 0 0 2px rgba(255,255,255,0.02);
+}
+
+/* Improve focus visibility for keyboard users */
+button:focus {
+    outline: 3px solid rgba(255,255,255,0.08);
 }
 
 #enter {
