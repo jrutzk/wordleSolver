@@ -1,0 +1,3 @@
+change filter or unfilter view to better calculate value of words considering already found letters
+make sure things are secure before hosting on a cloud
+revamp so two users could use it at the same time by keeping letters state in browser session instead of db tables

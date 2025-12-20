@@ -162,6 +162,36 @@ document.addEventListener('DOMContentLoaded', () => {
 		// Load suggestions on startup
 		loadSuggestions();
 
+		// Click a line in the best-next box to populate the input boxes with that word
+		const bestBox = document.getElementById('best-next');
+		if (bestBox) {
+			bestBox.addEventListener('click', (ev) => {
+				const value = bestBox.value || '';
+				const pos = bestBox.selectionStart || 0;
+				const lines = value.split('\n');
+				let idx = 0;
+				let offset = 0;
+				for (let i = 0; i < lines.length; i++) {
+					const lineLen = lines[i].length + 1; // include newline
+					if (pos < offset + lineLen) { idx = i; break; }
+					offset += lineLen;
+				}
+				const line = (lines[idx] || '').trim();
+				if (!line) return;
+				// Assume format: "word [score]" — take first token as the word
+				const word = line.split(/\s+/)[0].toLowerCase();
+				if (!word || word.length < 1) return;
+				// populate inputs
+				document.querySelectorAll('.letter').forEach((inp, i) => {
+					inp.value = (word[i] || '').toLowerCase();
+				});
+				// clear toggles
+				document.querySelectorAll('.green.active, .yellow.active').forEach(b => b.classList.remove('active'));
+				// focus first input
+				focusFirstInput();
+			});
+		}
+
 		// Reset button
 		const resetBtn = document.getElementById('reset');
 		if (resetBtn) {

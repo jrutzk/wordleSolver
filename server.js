@@ -90,7 +90,7 @@ app.get('/remaining-count', async (req, res) => {
 // Return best next guesses with their sum
 app.get('/best', async (req, res) => {
   try {
-    const result = await pool.query('SELECT guess, sum FROM wordle.best_guess ORDER BY sum DESC LIMIT 10;');
+    const result = await pool.query('SELECT guess, sum FROM wordle.best_guesses_unfiltered ORDER BY sum DESC LIMIT 10;');
     res.json(result.rows);
   } catch (err) {
     console.error('Best query error', err);
