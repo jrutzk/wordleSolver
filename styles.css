@@ -54,6 +54,34 @@ button.active {
     transform: translateY(-2px);
 }
 
+.suggestions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    align-items: flex-start;
+}
+
+.suggestion-box {
+    width: 340px;
+    text-align: left;
+}
+
+.suggestion-box label {
+    display: block;
+    margin-bottom: 6px;
+    color: #ddd;
+}
+
+.suggestion-box textarea {
+    width: 100%;
+    resize: vertical;
+    background: #1b1b1b;
+    color: #ddd;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 8px;
+    font-family: monospace;
+}
+
 .green.active {
     box-shadow: 0 6px 18px rgba(58,166,85,0.18), inset 0 0 0 2px rgba(255,255,255,0.02);
 }
@@ -73,4 +101,20 @@ button:focus {
     padding: 10px 24px;
     font-size: 16px;
     cursor: pointer;
+}
+
+#reset {
+    width: auto;
+    margin-left: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#remaining-words {
+    background: #1b1b1b;
+    color: #ddd;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 8px;
+    font-family: monospace;
 }
