@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
 					const bestData = await bestRes.json();
 					const bestBox = document.getElementById('best-next');
 					if (bestBox && Array.isArray(bestData)) {
-						bestBox.value = bestData.map(r => (r.guess !== undefined ? `${r.guess} ${r.sum}` : String(r))).join('\n');
+						bestBox.value = bestData.map(r => (r.guess !== undefined ? `${r.guess} ${r.value}` : String(r))).join('\n');
 					}
 				}
 			} catch (err) {

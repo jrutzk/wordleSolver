@@ -1,3 +1,7 @@
-change filter or unfilter view to better calculate value of words considering already found letters
+-- done change filter or unfilter view to better calculate value of words considering already found letters
 make sure things are secure before hosting on a cloud
 revamp so two users could use it at the same time by keeping letters state in browser session instead of db tables
+find more accurate answers and guesses lists
+-- done why did remaining answers go up after ornate cling dwams jumby for word nomad 20250812
+calculate expected value by position
+figure out weight for yellow to green upgrades
